@@ -64,14 +64,16 @@ tt_content {
 
 ### Template Directory Structure
 
-All `.html` files in the configured directory and its first-level subdirectories are available to editors as a select
-field. CamelCase filenames are automatically split into readable labels.
+All `.fluid.html` and `.html` files in the configured directory and its first-level subdirectories are available to
+editors as a select field. Both suffixes work side by side: Fluid 5 resolves a template name with either, and prefers
+`.fluid.html` when both files exist. Other files are not listed. CamelCase filenames are automatically split into
+readable labels.
 
 ```
 Templates/
 ├── SocialMedia/
-│   └── SocialMediaShare.html   →  Group "Social Media" / Label "Social Media Share"
-└── Teaser.html                 →  Label "Teaser"
+│   └── SocialMediaShare.fluid.html   →  Group "Social Media" / Label "Social Media Share"
+└── Teaser.html                       →  Label "Teaser"
 ```
 
 ### Why Use This Instead of the HTML Content Element

@@ -13,6 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `composer.json` in classic mode as well (#108345), so the version and
   `providesPackages` are declared there now
 
+### Fixed
+
+- List templates with the `.fluid.html` suffix by their template name in the
+  backend select: `Teaser.fluid.html` appeared as "Teaser.fluid". Both
+  `.fluid.html` and `.html` are listed as `Teaser` now, files with other
+  suffixes no longer appear, and a name that exists with both suffixes is
+  listed once. Elements that stored the old value keep rendering; the
+  backend shows it as invalid until the template is selected again
+
 ## [5.0.0] — 2026-07-31
 
 ### Changed
