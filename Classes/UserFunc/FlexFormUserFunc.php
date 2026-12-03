@@ -92,8 +92,11 @@ final class FlexFormUserFunc
             }
 
             if ($fileInfo->isFile()) {
-                $templateName = $fileInfo->getBasename('.html');
-                $files[] = [
+                $templateName = $this->getTemplateName($fileInfo->getFilename());
+                if ($templateName === null || isset($files[$templateName])) {
+                    continue;
+                }
+                $files[$templateName] = [
                     'name' => $this->camelCaseToStartCase($templateName),
                     'id' => $templateName,
                 ];
@@ -110,7 +113,7 @@ final class FlexFormUserFunc
             }
         }
 
-        $files = array_merge($files, $dirs);
+        $files = array_merge(array_values($files), $dirs);
 
         foreach ($files as $data) {
             $fConfig['items'][] = [
@@ -133,14 +136,34 @@ final class FlexFormUserFunc
                 continue;
             }
             if ($fileInfo->isFile()) {
-                $templateName = $fileInfo->getBasename('.html');
-                $files[] = [
+                $templateName = $this->getTemplateName($fileInfo->getFilename());
+                if ($templateName === null || isset($files[$templateName])) {
+                    continue;
+                }
+                $files[$templateName] = [
                     'name' => $this->camelCaseToStartCase($templateName),
                     'id' => $dirName . '/' . $templateName,
                 ];
             }
         }
-        return $files;
+        return array_values($files);
+    }
+
+    /**
+     * The template name Fluid resolves a file by: the file name without
+     * ".fluid.html" or ".html". Fluid 5 looks for both suffixes, so
+     * "Teaser.fluid.html" and "Teaser.html" are both selected as "Teaser".
+     * Null for files that are no template, e.g. ".DS_Store".
+     */
+    private function getTemplateName(string $fileName): ?string
+    {
+        foreach (['.fluid.html', '.html'] as $suffix) {
+            if (str_ends_with($fileName, $suffix) && strlen($fileName) > strlen($suffix)) {
+                return substr($fileName, 0, -strlen($suffix));
+            }
+        }
+
+        return null;
     }
 
     /**

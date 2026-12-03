@@ -28,7 +28,11 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"extension-key": "ot_cefluidtemplates"
+			"extension-key": "ot_cefluidtemplates",
+			"version": "5.0.1",
+			"Package": {
+				"providesPackages": {}
+			}
 		}
 	}
 }
